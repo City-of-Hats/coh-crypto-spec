@@ -5,15 +5,15 @@
 
 City of Hats is a communication platform built around **Hat IDs**: identities for different contexts, without using a phone number or email as the messaging identity. This repository publishes two cryptographic modules and their protocol documentation under the MIT license.
 
-## Current Status · October 2026
+## Current Status · November 4, 2026
 
 We are seeking sponsorship to support open-source maintenance and fund an **independent security audit**. The proposed review scope and preparation checklist are in [AUDIT.md](AUDIT.md).
 
 | Item | Status |
 |------|--------|
 | Public cryptographic modules | Published under MIT; April 2026 source snapshot |
-| Documentation | Updated October 7, 2026 with audit preparation and clearer scope |
-| AI-assisted internal review | 9 findings; 2 of 3 High remediations delivered, 1 High in progress; final validation tracked separately |
+| Documentation | Published the closure record for the three High findings on November 4, 2026 |
+| AI-assisted internal review | **All 3 High findings verified closed** for the affected production APIs and supported client release |
 | Independent security audit | Not completed; seeking funding |
 | Auditor, agreed scope, budget and schedule | Not announced |
 | Current application/source correspondence | Not verified by this documentation update |
@@ -24,16 +24,16 @@ We are seeking sponsorship to support open-source maintenance and fund an **inde
 
 ## Security Review Progress
 
-Our September preliminary AI-assisted internal review recorded **9 findings: 3 High, 4 Medium and 2 Low**. Two High remediations have been delivered; one High remains under active remediation, with technical details withheld.
+As of **November 4, 2026**, we have remediated and verified closure of **all three High findings** from our September internal review. We verified who can access a Hat’s channels and manage its device keys, confirmed that the affected legacy payout routes are retired, and tested the consent required before a supported client sends message text for external translation.
 
-| Severity | Found | Fixes delivered | Remediation outstanding |
-|----------|------:|----------------:|------------------------:|
-| High | 3 | 2 | 1 |
-| Medium | 4 | 1 | 3 |
+| Original severity | Findings | Verified closed | Open |
+|-------------------|---------:|----------------:|-----:|
+| High | 3 | 3 | 0 |
+| Medium | 4 | 0 | 4 |
 | Low | 2 | 0 | 2 |
 | **Total** | **9** | **3** | **6** |
 
-Delivered fixes and verified closure are tracked separately: **one finding is verified closed; two delivered fixes await final validation**. Those two remain formally open alongside the six outstanding remediations. The [dated progress record](SECURITY-PROGRESS.md) explains the evidence, counting method and limitations. This internal review is separate from the independent audit we are seeking.
+One Medium fix has been delivered and awaits validation. The November closure record identifies the release tested, the checks performed for each High finding and the limits of those checks. [Read the closure record](SECURITY-PROGRESS.md#november-4-closure-record).
 
 ## Why an Independent Audit Matters
 

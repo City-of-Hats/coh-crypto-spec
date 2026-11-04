@@ -1,14 +1,14 @@
 # Independent Security Audit: Proposed Scope and Preparation
 
-Updated October 7, 2026. **Status: seeking funding; independent audit not completed.**
+Updated November 4, 2026. **City of Hats is seeking funding for the planned independent audit.**
 
 This is a proposal for planning and discussion with independent auditors. It is not an agreed engagement, audit report, security certification or promise of a completion date.
 
-## Internal Review Already Underway
+## Internal Review and Independent Retesting
 
-The September preliminary AI-assisted internal review recorded nine findings (3 High, 4 Medium, 2 Low). Two High remediations and one Medium remediation have been delivered; one High remains under active remediation. One delivered remediation is verified closed, while two await final closure validation. See [SECURITY-PROGRESS.md](SECURITY-PROGRESS.md) for the dated counts, evidence summary and disclosure boundaries.
+On November 4, 2026, City of Hats verified closure of all three High findings from its September AI-assisted internal review. Verification covers the affected production API operations and client version 3.1.129. Four Medium and two Low findings remain open, including one Medium fix awaiting validation. [Read the dated findings and verification methods](SECURITY-PROGRESS.md#november-4-closure-record).
 
-The independent engagement should review the remediation and assess the selected current implementation. Internal review and passing tests do not replace that external assessment.
+We propose that the independent auditor retest Hat ownership on the affected API operations, confirm retirement of the legacy payout surface, and observe translation consent and revocation on the agreed client builds. These checks complement the wider implementation review proposed below.
 
 ## Purpose
 

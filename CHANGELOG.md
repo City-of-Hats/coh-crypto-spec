@@ -2,6 +2,10 @@
 
 This records public repository changes. It is not a changelog for the complete deployed City of Hats application.
 
+## 2026-11-04 — Closure of the Three High Findings
+
+City of Hats verified closure of all three High findings from the September AI-assisted internal review for the affected production API operations and client version 3.1.129. The public record now includes the verification method and scope for each finding, the six Medium and Low findings still open, and the proposed independent retesting. [Security progress](SECURITY-PROGRESS.md) · [Independent audit plan](AUDIT.md).
+
 ## 2026-10-07 — Audit Preparation and Documentation Update
 
 - Added Apple App Store and Google Play listings, the dated TechBeat Canada founder interview, company/founder LinkedIn links, and Reddit/Facebook pages.
