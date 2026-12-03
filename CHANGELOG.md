@@ -10,6 +10,8 @@ Not included: the current one-to-one message ratchet, device key storage, and th
 
 The April 2026 files in `src/` are unchanged. The README and section 9 of the protocol specification now say that the Sender Keys group design they describe is no longer offered by the app. The first sentence of the README, which still named the MIT license, was corrected.
 
+The repository with these additions and the license change is tagged as release [v0.2.0](https://github.com/City-of-Hats/coh-crypto-spec/releases/tag/v0.2.0). Release v0.1.0 remains the April 2026 state.
+
 ## 2026-12-03 — License Change to AGPL-3.0
 
 From this revision, the files in this repository are licensed under the GNU Affero General Public License, version 3 (AGPL-3.0-only), in place of the MIT License. Revisions up to and including commit `2158581` remain available under MIT. The change was made by the copyright holder, City of Hats Inc., the sole author of all earlier revisions.
