@@ -2,6 +2,12 @@
 
 This records public repository changes. It is not a changelog for the complete deployed City of Hats application.
 
+## 2026-12-03 — License Change to AGPL-3.0
+
+From this revision, the files in this repository are licensed under the GNU Affero General Public License, version 3 (AGPL-3.0-only), in place of the MIT License. Revisions up to and including commit `2158581` remain available under MIT. The change was made by the copyright holder, City of Hats Inc., the sole author of all earlier revisions.
+
+No cryptographic source, wire format or protocol documentation changed in this update, apart from a license header added to each source file.
+
 ## 2026-12-03 — Data Minimization Review
 
 City of Hats completed an internal review of what its servers, and the outside companies it uses, can see and keep about a person. The maintainers consider its target reached as of December 3, 2026: the service keeps the account creation date, the date of the last connection, payment records and open reports; everything else is working data with a stated deletion period. Of 49 findings, 38 are resolved, 1 is partly resolved and 10 were closed by decision. The new public record lists what changed, what is still held and for how long, and the limits, including what provider backups can still hold. [Data minimization record](DATA-MINIMIZATION.md).

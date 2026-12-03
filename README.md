@@ -11,7 +11,7 @@ We are seeking sponsorship to support open-source maintenance and fund an **inde
 
 | Item | Status |
 |------|--------|
-| Public cryptographic modules | Published under MIT; April 2026 source snapshot |
+| Public cryptographic modules | Published under AGPL-3.0 since December 3, 2026 (earlier revisions under MIT); April 2026 source snapshot |
 | Documentation | Published the closure record for the three High findings on November 4, 2026, and the data-minimization record on December 3, 2026 |
 | AI-assisted internal review | **All 3 High findings verified closed** for the affected production APIs and supported client release |
 | Data-minimization review | **Target reached December 3, 2026.** 49 findings: 38 resolved, 1 partly resolved, 10 closed by decision with their limits stated |
@@ -153,6 +153,12 @@ Canada
 
 ## License
 
-The published files are licensed under the [MIT License](LICENSE). This license applies to this repository, not unpublished platform components.
+The published files are licensed under the [GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0-only). Copyright (C) 2026 City of Hats Inc.
+
+Anyone may read, run, modify and share these files. A product that includes them, including a service offered over a network, must make its complete corresponding source available under the same license.
+
+Revisions of this repository up to and including commit `2158581` (December 3, 2026) were published under the MIT License, and that grant remains valid for those revisions. Later revisions are available under AGPL-3.0 only.
+
+This license applies to this repository, not unpublished platform components. The names "City of Hats" and "Hat ID" and the City of Hats logos are not licensed for use by others.
 
 **City of Hats Inc.** · Toronto, Canada

@@ -1,3 +1,8 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+// Copyright (C) 2026 City of Hats Inc.
+// Licensed under the GNU Affero General Public License, version 3. See LICENSE.
+// Revisions of this file up to commit 2158581 were published under the MIT License.
+
 /**
  * Sender Keys E2E encryption for Group Chat
  *

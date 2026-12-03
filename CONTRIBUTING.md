@@ -16,6 +16,10 @@ For a cryptographic code change, provide the rationale, reproducible validation,
 
 Use synthetic data and sanitized examples. Do not commit credentials, private keys, tokens, account data or private messages.
 
+## License of Contributions
+
+This repository is licensed under AGPL-3.0-only. City of Hats Inc. also uses this code in its own applications, which are not published under that license. Before a pull request with code can be merged, its author is asked to agree in writing that City of Hats Inc. may use the contribution under AGPL-3.0 and in its own products. Issues, questions and reports need no agreement.
+
 ## Audit Preparation
 
 Useful contributions include a reproducible standalone build proposal, pinned dependency information, test vectors and a documented comparison with the implementation selected for audit. These remain preparation tasks until reviewed and validated; the [audit checklist](AUDIT.md#preparation-before-the-audit) records the intended work.
