@@ -91,7 +91,7 @@ The changes made in the apps are in version 3.2.59 for Android and iPhone. The o
 
 ### Policy
 
-- [Privacy Policy 3.3](https://cityofhats.com/privacy/) (December 1, 2026) states these retention periods and lists what we could hand over if legally required. It is published in seven languages; the English version governs.
+- [Privacy Policy 3.4](https://cityofhats.com/privacy/) (December 3, 2026) states these retention periods and lists what we could hand over if legally required. It is published in seven languages; the English version governs.
 
 ## What Is Still Held, and for How Long
 
