@@ -2,6 +2,12 @@
 
 This records public repository changes. It is not a changelog for the complete deployed City of Hats application.
 
+## 2026-12-03 — Data Minimization Review
+
+City of Hats completed an internal review of what its servers, and the outside companies it uses, can see and keep about a person. The maintainers consider its target reached as of December 3, 2026: the service keeps the account creation date, the date of the last connection, payment records and open reports; everything else is working data with a stated deletion period. Of 49 findings, 38 are resolved, 1 is partly resolved and 10 were closed by decision. The new public record lists what changed, what is still held and for how long, and the limits, including what provider backups can still hold. [Data minimization record](DATA-MINIMIZATION.md).
+
+No cryptographic source, wire format or protocol documentation changed in this update. The review was internal and has not been independently verified.
+
 ## 2026-11-04 — Closure of the Three High Findings
 
 City of Hats verified closure of all three High findings from the September AI-assisted internal review for the affected production API operations and client version 3.1.129. The public record now includes the verification method and scope for each finding, the six Medium and Low findings still open, and the proposed independent retesting. [Security progress](SECURITY-PROGRESS.md) · [Independent audit plan](AUDIT.md).

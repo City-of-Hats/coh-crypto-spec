@@ -5,22 +5,23 @@
 
 City of Hats is a communication platform built around **Hat IDs**: identities for different contexts, without using a phone number or email as the messaging identity. This repository publishes two cryptographic modules and their protocol documentation under the MIT license.
 
-## Current Status · November 4, 2026
+## Current Status · December 3, 2026
 
 We are seeking sponsorship to support open-source maintenance and fund an **independent security audit**. The proposed review scope and preparation checklist are in [AUDIT.md](AUDIT.md).
 
 | Item | Status |
 |------|--------|
 | Public cryptographic modules | Published under MIT; April 2026 source snapshot |
-| Documentation | Published the closure record for the three High findings on November 4, 2026 |
+| Documentation | Published the closure record for the three High findings on November 4, 2026, and the data-minimization record on December 3, 2026 |
 | AI-assisted internal review | **All 3 High findings verified closed** for the affected production APIs and supported client release |
+| Data-minimization review | **Target reached December 3, 2026.** 49 findings: 38 resolved, 1 partly resolved, 10 closed by decision with their limits stated |
 | Independent security audit | Not completed; seeking funding |
 | Auditor, agreed scope, budget and schedule | Not announced |
 | Current application/source correspondence | Not verified by this documentation update |
 
 **[Sponsor the open-source work and audit →](https://support.cityofhats.com)**
 
-[Protocol specification](PROTOCOL.md) · [Security progress](SECURITY-PROGRESS.md) · [Proposed audit scope](AUDIT.md) · [Report a vulnerability](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+[Protocol specification](PROTOCOL.md) · [Security progress](SECURITY-PROGRESS.md) · [Data minimization](DATA-MINIMIZATION.md) · [Proposed audit scope](AUDIT.md) · [Report a vulnerability](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## Security Review Progress
 
@@ -34,6 +35,21 @@ As of **November 4, 2026**, we have remediated and verified closure of **all thr
 | **Total** | **9** | **3** | **6** |
 
 One Medium fix has been delivered and awaits validation. The November closure record identifies the release tested, the checks performed for each High finding and the limits of those checks. [Read the closure record](SECURITY-PROGRESS.md#november-4-closure-record).
+
+## Data Minimization Review
+
+Encryption protects what a message says. It does not decide how much the service knows about who uses it, when, and with whom. Between November 23 and December 3, 2026 we reviewed what our servers, and the outside companies we use, can see and keep about a person, and reduced it to a stated target: the account creation date, the date of the last connection, payment records and open reports.
+
+| Before the review | Now |
+|-------------------|-----|
+| Encrypted messages stayed on the server until a timer or burn removed them | Deleted once delivered; 14 days at most |
+| Call records were kept | Deleted within one day |
+| Request logs held IP addresses for 14 days | No IP addresses in our logs; request logs kept 3 days |
+| Sign-in history was kept, with the country of each sign-in | No sign-in history; no IP address is looked up for its location |
+| A deleted account was only marked as deleted | Erased, normally within minutes |
+| The server stored which two Hats shared each conversation | Not stored for new conversations (Android and iPhone apps, version 3.2.59) |
+
+The maintainers consider the target reached as of December 3, 2026. Of 49 findings, 38 are resolved, 1 is partly resolved and 10 were closed by decision, with their limits stated. The review was internal and has not been independently verified. [Read the full record, including what is still held and for how long](DATA-MINIMIZATION.md).
 
 ## Why an Independent Audit Matters
 
@@ -87,7 +103,7 @@ Hat IDs allow separate identities for different contexts. They do not guarantee 
 
 For an end-to-end encrypted message, the intended design is that the relay carries ciphertext while the endpoints hold the decryption keys. Confirming this across the deployed system requires review of clients, servers, logs, backups and key distribution. The published modules alone cannot establish server logging practices or the security of voice and video calls.
 
-Operational metadata may include Hat codes, pair/group identifiers, timestamps, delivery status and push notification tokens. Encrypted headers and padding do not hide all of it. Infrastructure privacy statements are described separately on the [transparency page](https://cityofhats.com/transparency); they have not been independently validated by this repository update.
+Operational metadata may include Hat codes, pair/group identifiers, timestamps, delivery status and push notification tokens. Encrypted headers and padding do not hide all of it. As of December 2026, [DATA-MINIMIZATION.md](DATA-MINIMIZATION.md) records which of these the service still holds and for how long. Infrastructure privacy statements are described separately on the [transparency page](https://cityofhats.com/transparency); they have not been independently validated by this repository update.
 
 Message expiration, recall and view-once controls depend on recipient application behavior. They cannot prevent a recipient from photographing, recording or copying content after decryption.
 
