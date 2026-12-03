@@ -2,6 +2,14 @@
 
 This records public repository changes. It is not a changelog for the complete deployed City of Hats application.
 
+## 2026-12-03 — Source Files of App Version 3.2.59
+
+Added the folder [`app-3.2.59`](app-3.2.59/README.md) with encryption source files copied from the source of app version 3.2.59: the group encryption (MLS, RFC 9420, through OpenMLS) and the anonymous group credential, both in Rust with their tests; the app's group engine; the signed device-key list; the sealed-sender message body; and key derivation for one-to-one calls. A manifest lists the SHA-256 of every file.
+
+Not included: the current one-to-one message ratchet, device key storage, and the rest of the application. The maintainers copied the files; this has not been independently verified, and no build or test run was done from this repository.
+
+The April 2026 files in `src/` are unchanged. The README and section 9 of the protocol specification now say that the Sender Keys group design they describe is no longer offered by the app. The first sentence of the README, which still named the MIT license, was corrected.
+
 ## 2026-12-03 — License Change to AGPL-3.0
 
 From this revision, the files in this repository are licensed under the GNU Affero General Public License, version 3 (AGPL-3.0-only), in place of the MIT License. Revisions up to and including commit `2158581` remain available under MIT. The change was made by the copyright holder, City of Hats Inc., the sole author of all earlier revisions.

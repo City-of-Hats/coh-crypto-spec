@@ -1,0 +1,3 @@
+# Bounded browser memory, as for groups-opaque: a 256 MiB ceiling.
+[target.wasm32-unknown-unknown]
+rustflags = ["-C", "link-arg=--max-memory=268435456"]

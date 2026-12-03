@@ -3,7 +3,7 @@
 > Public cryptographic source and protocol documentation for City of Hats.
 > Independent review is our next priority.
 
-City of Hats is a communication platform built around **Hat IDs**: identities for different contexts, without using a phone number or email as the messaging identity. This repository publishes two cryptographic modules and their protocol documentation under the MIT license.
+City of Hats is a communication platform built around **Hat IDs**: identities for different contexts, without using a phone number or email as the messaging identity. This repository publishes cryptographic source files and protocol documentation under the AGPL-3.0 license.
 
 ## Current Status · December 3, 2026
 
@@ -12,12 +12,13 @@ We are seeking sponsorship to support open-source maintenance and fund an **inde
 | Item | Status |
 |------|--------|
 | Public cryptographic modules | Published under AGPL-3.0 since December 3, 2026 (earlier revisions under MIT); April 2026 source snapshot |
+| Source files of app version 3.2.59 | Published December 3, 2026: group encryption, device-key list, sealed-sender body and call key derivation. See [app-3.2.59](app-3.2.59/README.md) |
 | Documentation | Published the closure record for the three High findings on November 4, 2026, and the data-minimization record on December 3, 2026 |
 | AI-assisted internal review | **All 3 High findings verified closed** for the affected production APIs and supported client release |
 | Data-minimization review | **Target reached December 3, 2026.** 49 findings: 38 resolved, 1 partly resolved, 10 closed by decision with their limits stated |
 | Independent security audit | Not completed; seeking funding |
 | Auditor, agreed scope, budget and schedule | Not announced |
-| Current application/source correspondence | Not verified by this documentation update |
+| Current application/source correspondence | The files in [app-3.2.59](app-3.2.59/README.md) were copied from the source of app version 3.2.59 by the maintainers; not independently verified. The April snapshot in `src/` is not the current code |
 
 **[Sponsor the open-source work and audit →](https://support.cityofhats.com)**
 
@@ -68,10 +69,11 @@ An audit provides evidence about a **specific version and agreed scope**. It can
 | [src/crypto.ts](src/crypto.ts) | Classical and hybrid key exchange, Double Ratchet with header encryption, AES-GCM helpers, padding, safety numbers, optional PIN storage helpers, encrypted state backup helpers, and additional cryptographic utilities |
 | [src/groupCrypto.ts](src/groupCrypto.ts) | Group Sender Keys: HMAC chain ratchet, AES-GCM message encryption and ECDSA P-256 sender signatures |
 | [PROTOCOL.md](PROTOCOL.md) | Version 1.0 description of the published design, with an October documentation status update |
+| [app-3.2.59/](app-3.2.59/README.md) | Source files copied from app version 3.2.59: group encryption on the MLS standard, anonymous group credentials, the signed device-key list, the sealed-sender body and one-to-one call key derivation. Its README lists what is and is not included |
 
-The modules were published on April 11, 2026, with API URLs sanitized. Their original publication commit is [`40b03a5`](https://github.com/City-of-Hats/coh-crypto-spec/commit/40b03a5ded6db3571bcc0eb2ddec6682a9bbb891). This update leaves those source files unchanged. It does not establish that they match the current browser, Android or iOS application.
+The modules were published on April 11, 2026, with API URLs sanitized. Their original publication commit is [`40b03a5`](https://github.com/City-of-Hats/coh-crypto-spec/commit/40b03a5ded6db3571bcc0eb2ddec6682a9bbb891). Those two source files are unchanged since then, apart from a license header. They are the April 2026 code, not the code of the current application.
 
-This is a **partial source publication**, not the complete City of Hats application. Backend infrastructure, frontend integration, native clients and call/media integration are not included. The repository also has no standalone package manifest, dependency lockfile or automated test suite. Those are preparation gaps to address before a reproducible audit; see [AUDIT.md](AUDIT.md#preparation-before-the-audit).
+This is a **partial source publication**, not the complete City of Hats application. Backend infrastructure, frontend integration, native clients and call/media integration are not included. The two Rust crates in `app-3.2.59` come with their dependency lockfiles and tests; the TypeScript files have no standalone package manifest or test suite here. Those are preparation gaps to address before a reproducible audit; see [AUDIT.md](AUDIT.md#preparation-before-the-audit).
 
 ## Cryptographic Design in the Published Snapshot
 
@@ -88,6 +90,8 @@ This is a **partial source publication**, not the complete City of Hats applicat
 The design aims to provide forward secrecy and recovery after some key compromises. The guarantees depend on correct session establishment, state persistence, key deletion and integration, which need review alongside the algorithms.
 
 ### Group Messaging
+
+**This section describes the April 2026 snapshot.** App version 3.2.59 no longer offers these Sender Keys groups; its groups use the MLS standard (RFC 9420). That code is in [app-3.2.59](app-3.2.59/README.md) and is not yet described in the protocol specification.
 
 Each sender uses a 32-byte chain key and an ECDSA P-256 signing key pair. Messages use an HMAC-derived AES-GCM key and a sender signature. Sender key distribution is described through existing one-to-one channels. Membership changes, key rotation and application-level authorization need review beyond these two files.
 

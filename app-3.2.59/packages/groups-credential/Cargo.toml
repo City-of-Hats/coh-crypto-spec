@@ -1,0 +1,40 @@
+[package]
+name = "coh-groups-credential"
+version = "0.1.0"
+edition = "2021"
+description = "E01-a spike: anonymous eligibility credential and per-group pseudonyms for Groups v2 (keyed-verification, muCMZ via the cmz crate). Not deployed."
+license = "AGPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+cmz = "=0.4.1"
+curve25519-dalek = { version = "5", features = ["group", "rand_core"] }
+group = "0.14"
+hash2group = { version = "0.1.2", features = ["rfc9380", "curve25519-dalek"] }
+sha2 = "0.11"
+rand = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_with = "3"
+serde_bytes = "0.11"
+hex = { version = "0.4", features = ["serde"] }
+sigma-compiler = "0.3.0"
+ff = "0.14"
+postcard = { version = "1", features = ["alloc"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.4", features = ["wasm_js"] }
+wasm-bindgen = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+
+# Browser build: `cargo build --profile wasm --lib --target wasm32-unknown-unknown`
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+codegen-units = 1
+panic = "abort"

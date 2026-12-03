@@ -1,0 +1,51 @@
+[package]
+name = "coh-groups-mls"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Groups v2 MLS core (RFC 9420 via OpenMLS). Prototype: not activated, not deployed."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+# Exposes *_unchecked builders so tests can forge commits that peers must refuse.
+testing = []
+# C interface for the delivery service (native server library).
+server-ffi = []
+default = ["dep:openmls_rust_crypto"]
+# Hybrid post-quantum suites (IETF draft): libcrux provider instead of RustCrypto.
+pq = ["dep:openmls_libcrux_crypto", "openmls/draft-ietf-mls-pq-ciphersuites", "openmls_basic_credential/draft-ietf-mls-pq-ciphersuites"]
+
+[dependencies]
+openmls = "=0.9.2"
+openmls_traits = "=0.6.0"
+openmls_basic_credential = "=0.6.0"
+openmls_rust_crypto = { version = "=0.6.0", optional = true }
+openmls_libcrux_crypto = { version = "=0.4.0", optional = true, features = ["draft-ietf-mls-pq-ciphersuites"] }
+# E01-b2 access keys (Ed25519 from the epoch exporter); same version openmls_rust_crypto uses.
+ed25519-dalek = "=2.2.0"
+# E03 password groups: Argon2id key from the password, and SHA-256 for domain-separated keys.
+argon2 = { version = "=0.5.3", default-features = false, features = ["alloc"] }
+sha2 = "=0.10.9"
+
+[dev-dependencies]
+coh-groups-mls = { path = ".", default-features = false, features = ["testing"] }
+ed25519-dalek = "=2.2.0"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+openmls = { version = "=0.9.2", features = ["js"] }
+wasm-bindgen = "0.2"
+getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+
+# Browser build: smaller binary. `cargo build --profile wasm --target wasm32-unknown-unknown`
+[profile.wasm]
+inherits = "release"
+opt-level = "s"
+codegen-units = 1
+strip = false
+panic = "abort"

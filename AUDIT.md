@@ -38,7 +38,7 @@ The following are open preparation tasks, not completed checks:
 - [ ] Select and freeze the exact source commits and application builds to be reviewed.
 - [ ] Document correspondence between the April public snapshot and the selected current implementation; publish or provide the necessary integration code for review.
 - [ ] Supply a reproducible build, pinned dependencies and the relevant runtime/platform assumptions. This repository currently has no package manifest or lockfile.
-- [ ] Provide test vectors and regression coverage for key agreement, ratchet state, malformed inputs, group membership, storage and failure/retry cases. This repository currently has no automated test suite.
+- [ ] Provide test vectors and regression coverage for key agreement, ratchet state, malformed inputs, group membership, storage and failure/retry cases. The two Rust crates published in December 2026 under `app-3.2.59` include their tests; the TypeScript files have no test suite in this repository.
 - [ ] Agree on the threat model, platform coverage, scope boundaries, budget and independent reviewer.
 - [ ] Provide an isolated test environment and synthetic accounts/data; production secrets and private user messages should not be required.
 - [ ] Agree on handling sensitive findings, remediation, retesting and publication of results.

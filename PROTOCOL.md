@@ -8,7 +8,7 @@
 
 This document describes the cryptographic design published in April 2026. It is intended for security researchers, auditors, and anyone evaluating that design. The October update adds review context; it does not revise the technical algorithms or establish correspondence with the current deployed application.
 
-For the published source snapshot, see [`src/crypto.ts`](src/crypto.ts) and [`src/groupCrypto.ts`](src/groupCrypto.ts).
+For the published source snapshot, see [`src/crypto.ts`](src/crypto.ts) and [`src/groupCrypto.ts`](src/groupCrypto.ts). Source files of app version 3.2.59, published in December 2026, are in [`app-3.2.59`](app-3.2.59/README.md); this document does not describe them.
 
 ## October 2026 Review Context
 
@@ -451,6 +451,8 @@ On receipt:
 ---
 
 ## 9. Group Encryption — Sender Keys
+
+> **December 2026 note.** This section describes the group design of the April 2026 snapshot. App version 3.2.59 no longer offers these groups; its groups use the MLS standard (RFC 9420). See [`app-3.2.59`](app-3.2.59/README.md).
 
 Group chat uses a Sender Keys protocol where each member encrypts once for the entire group, rather than N times for N members.
 
