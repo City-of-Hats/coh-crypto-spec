@@ -91,7 +91,7 @@ The changes made in the apps are in version 3.2.59 for Android and iPhone. The o
 
 ### Policy
 
-- [Privacy Policy 3.4](https://cityofhats.com/privacy/) (December 3, 2026) states these retention periods and lists what we could hand over if legally required. It is published in seven languages; the English version governs.
+- [Privacy Policy 3.5](https://cityofhats.com/privacy/) (December 5, 2026) states these retention periods and lists what we could hand over if legally required. It is published in seven languages; the English version governs.
 
 ## What Is Still Held, and for How Long
 
@@ -119,7 +119,7 @@ The changes made in the apps are in version 3.2.59 for Android and iPhone. The o
 - **Backups and the change log.** Our hosting provider's disk backups (7 days) and the database change log (36 hours) can still hold data that was deleted shortly before, including encrypted messages.
 - **During a call.** While a call runs, our call server knows which Hats are in it. This is not logged.
 - **Notifications.** Notifications never contain message content. On Android the push is an empty wake-up and the phone builds the notification. On iPhone, the alert for a new conversation says only that a message has arrived. How much a notification shows on the lock screen is a setting each person controls.
-- **Optional features.** Features that need more data by design are unchanged: location, SIM and voice locks, face verification and certified delivery. Cloud translation and Live Topics AI voices send the submitted text to the providers named in the Privacy Policy, under those providers' own terms.
+- **Optional features.** Features that need more data by design are unchanged: location, SIM and voice locks, face verification and certified delivery. Cloud translation and Live Topics AI voices send the submitted text to the providers named in the Privacy Policy, under those providers' own terms. CHECK Intelligence, an automated contact, sends the one value you give it (an email address, phone number, IP address or website) from our server to outside lookup services, under their own terms; we keep no copy of the value or the answer.
 - **Hosting.** The service is hosted with DigitalOcean in Toronto, Canada. This was reviewed and left unchanged; keeping little data is the protection.
 - **Live Topics.** Three findings concern Live Topics, which is currently switched off. They will be addressed before it returns.
 - **Legal review.** The retention periods were written from the code and the servers as they are. They have not been reviewed by a lawyer.
